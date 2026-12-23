@@ -1,6 +1,6 @@
 // Living painting: moves a still picture with WebGL, and flies a camera over it. No libraries.
 (function () {
-  const FS = `precision highp float; varying vec2 v; uniform sampler2D uI,uA,uB; uniform vec2 uS,uV,uC,uP; uniform float uZ,uT,uW,uDark,uHover,uRt,uMix,uPal; uniform vec2 uM,uR; uniform vec3 uC0[5]; uniform sampler2D uPl; uniform float uG,uDeep; uniform vec3 uBl; uniform vec4 uBu[10]; uniform vec4 uPB; uniform vec2 uWP,uWB;
+  const FS = `precision highp float; varying vec2 v; uniform sampler2D uI,uA,uB; uniform vec2 uS,uV,uC,uP; uniform float uZ,uT,uW,uDark,uHover,uRt,uMix,uPal; uniform vec2 uM,uR; uniform vec3 uC0[5]; uniform sampler2D uPl; uniform sampler2D uSu; uniform float uSn; uniform vec3 uSum[6]; uniform float uG,uDeep; uniform vec3 uBl; uniform vec4 uBu[10]; uniform vec4 uPB; uniform vec2 uWP,uWB;
   float h(vec2 p){ p=fract(p*vec2(123.34,456.21)); p+=dot(p,p+45.32); return fract(p.x*p.y); }
   float n(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y); }
   float dots(vec2 p,float s,float sp){ p/=s; float c=floor(p.x); p.y+=uT*sp*(.6+.8*h(vec2(c,3.))); vec2 i=floor(p),f=fract(p)-.5; float r=h(i+7.); if(r<.80) return 0.; vec2 o=vec2(h(i+1.)-.5,h(i+2.)-.5)*.6; o.x+=.12*sin(uT*1.3+r*40.); float d=length(f-o); float q=.05+.10*h(i+5.); return smoothstep(q,q*.55,d)*.75-.45*smoothstep(q*.7,q*.3,d); }
@@ -34,7 +34,10 @@
     if(px.y>uS.y-240.){ dc+=vec3(.10,.30,.32)*(.7*max(dots(px,46.,.25),0.)+.5*max(dots(px+17.,27.,.18),0.))*(1.-.5*dk);
       float ci=floor(px.x/430.),hc=h(vec2(ci,9.)),cx=(ci+.3+.4*hc)*430.,y0=uS.y+uDeep*(.18+.55*h(vec2(ci,4.))),ln=smoothstep(330.,210.,abs(px.y-y0)),tw2=px.y*.021+hc*6.+t*.35,xx=px.x-cx-10.*sin(px.y*.006+t*.4);
       float s1=34.*sin(tw2),s2=-s1; float strand=exp(-abs(xx-s1)*.42)+exp(-abs(xx-s2)*.42)+.18*exp(-abs(xx)*.03); float rung=step(abs(xx),abs(s1))*smoothstep(2.2,.6,abs(mod(px.y,19.)-9.5));
-      dc+=step(.35,hc)*ln*(strand*mix(vec3(.10,.55,.55),vec3(.75,.42,.18),step(.75,hc))+rung*vec3(.10,.32,.34))*.55; }
+      hc*=1.-uSn*step(2.5,ci)*step(ci,4.5);   // the equations take the place of two DNA strands
+      dc+=step(.35,hc)*ln*(strand*mix(vec3(.10,.55,.55),vec3(.75,.42,.18),step(.75,hc))+rung*vec3(.10,.32,.34))*.55;
+      for(int i=0;i<6;i++){ vec3 e=uSum[i]; if(e.z<1.) continue; float fi=float(i); vec2 r=(px-e.xy-vec2(6.*sin(t*.23+fi*2.),9.*sin(t*.31+fi*1.7)))/vec2(e.z,e.z*.28889)+.5;   // equations that drift and shimmer
+        if(r.x>0.&&r.x<1.&&r.y>0.&&r.y<1.){ float m=texture2D(uSu,vec2(r.x,(r.y+fi)/6.)).r; dc+=m*mix(vec3(.30,.82,.82),vec3(.92,.62,.32),step(.5,mod(fi,3.)-1.))*(.62+.16*sin(t*.7+fi*1.9)+.18*sin(px.x*.012-t*.9)); } } }
     c=mix(c,dc,smoothstep(uS.y-60.-170.*uG,uS.y+10.,px.y));
     if(uG>.001){ // around the whale you steer: its glow, bubbles and breath. The whale itself is the 3D body below
       vec2 w=px-uWP; float L=uWB.x;
@@ -88,7 +91,7 @@
     const load = (u) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = u; });
     const loaded = Promise.all(o.images.map(load)).then((im) => { if (dead) return; im.forEach((x, i) => { if (!x) return; if (x.width > max) { const k = document.createElement('canvas'); k.width = max; k.height = Math.round(x.height * max / x.width); k.getContext('2d').drawImage(x, 0, 0, k.width, k.height); x = k; } tex(i, x); }); if (o.whale) body(); ready = true; canvas.style.opacity = 1; draw(clock, 0); });
     canvas.style.opacity = 0;
-    ['uI', 'uA', 'uB', 'uPl'].forEach((n, i) => gl.uniform1i(U(n), i)); gl.uniform2f(U('uS'), IW, IH); gl.uniform1f(U('uW'), o.water); gl.uniform1f(U('uDark'), o.dark ? 1 : 0);
+    ['uI', 'uA', 'uB', 'uPl'].forEach((n, i) => gl.uniform1i(U(n), i)); gl.uniform1i(U('uSu'), 6); gl.uniform1f(U('uSn'), o.sums ? 1 : 0); gl.uniform3fv(U('uSum[0]'), [0, 1, 2, 3, 4, 5].flatMap((i) => (o.sums && o.sums[i]) || [0, 0, 0])); gl.uniform2f(U('uS'), IW, IH); gl.uniform1f(U('uW'), o.water); gl.uniform1f(U('uDark'), o.dark ? 1 : 0);
     // the 3D whale: a round body, two fins and two flukes, closed forms wearing the painted skin. Places are in pixels of a_body.png (860 x 490)
     const wp = gl.createProgram(); gl.bindAttribLocation(wp, 0, 'aU'); gl.bindAttribLocation(wp, 1, 'aZ'); gl.attachShader(wp, sh(gl.VERTEX_SHADER, WV)); gl.attachShader(wp, sh(gl.FRAGMENT_SHADER, WF)); gl.linkProgram(wp); if (!gl.getProgramParameter(wp, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(wp));
     const wl = {}, V = (n) => wl[n] || (wl[n] = gl.getUniformLocation(wp, n)), vb = gl.createBuffer(), ib = gl.createBuffer(); let count = 0;

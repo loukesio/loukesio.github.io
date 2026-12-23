@@ -7,5 +7,6 @@
 !/shared/
 !/.github/
 !/tests/
+!/tools/
 __pycache__/
 .DS_Store
