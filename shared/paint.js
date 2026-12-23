@@ -1,6 +1,6 @@
 // Living painting: moves a still picture with WebGL, and flies a camera over it. No libraries.
 (function () {
-  const FS = `precision highp float; varying vec2 v; uniform sampler2D uI,uA,uB; uniform vec2 uS,uV,uC,uP; uniform float uZ,uT,uW,uDark,uHover,uRt,uMix,uPal; uniform vec2 uM,uR; uniform vec3 uC0[5]; uniform sampler2D uPl; uniform sampler2D uSu; uniform float uSn; uniform vec3 uSum[6]; uniform float uG,uDeep; uniform vec3 uBl; uniform vec4 uBu[10]; uniform vec4 uPB; uniform vec2 uWP,uWB;
+  const FS = `precision highp float; varying vec2 v; uniform sampler2D uI,uA,uB; uniform vec2 uS,uV,uC,uP; uniform float uZ,uT,uW,uDark,uHover,uRt,uMix,uPal; uniform vec2 uM,uR; uniform vec3 uC0[5]; uniform sampler2D uPl; uniform sampler2D uSu; uniform float uSn,uSv; uniform vec3 uSum[6]; uniform float uG,uDeep; uniform vec3 uBl; uniform vec4 uBu[10]; uniform vec4 uPB; uniform vec2 uWP,uWB;
   float h(vec2 p){ p=fract(p*vec2(123.34,456.21)); p+=dot(p,p+45.32); return fract(p.x*p.y); }
   float n(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y); }
   float dots(vec2 p,float s,float sp){ p/=s; float c=floor(p.x); p.y+=uT*sp*(.6+.8*h(vec2(c,3.))); vec2 i=floor(p),f=fract(p)-.5; float r=h(i+7.); if(r<.80) return 0.; vec2 o=vec2(h(i+1.)-.5,h(i+2.)-.5)*.6; o.x+=.12*sin(uT*1.3+r*40.); float d=length(f-o); float q=.05+.10*h(i+5.); return smoothstep(q,q*.55,d)*.75-.45*smoothstep(q*.7,q*.3,d); }
@@ -37,7 +37,7 @@
       hc*=1.-uSn*step(2.5,ci)*step(ci,4.5);   // the equations take the place of two DNA strands
       dc+=step(.35,hc)*ln*(strand*mix(vec3(.10,.55,.55),vec3(.75,.42,.18),step(.75,hc))+rung*vec3(.10,.32,.34))*.55;
       for(int i=0;i<6;i++){ vec3 e=uSum[i]; if(e.z<1.) continue; float fi=float(i); vec2 r=(px-e.xy-vec2(6.*sin(t*.23+fi*2.),9.*sin(t*.31+fi*1.7)))/vec2(e.z,e.z*.28889)+.5;   // equations that drift and shimmer
-        if(r.x>0.&&r.x<1.&&r.y>0.&&r.y<1.){ float m=texture2D(uSu,vec2(r.x,(r.y+fi)/6.)).r; dc+=m*mix(vec3(.30,.82,.82),vec3(.92,.62,.32),step(.5,mod(fi,3.)-1.))*(.62+.16*sin(t*.7+fi*1.9)+.18*sin(px.x*.012-t*.9)); } } }
+        if(r.x>0.&&r.x<1.&&r.y>0.&&r.y<1.){ float m=texture2D(uSu,vec2(r.x,(r.y+fi)/6.)).r; dc+=uSv*m*mix(vec3(.30,.82,.82),vec3(.92,.62,.32),step(.5,mod(fi,3.)-1.))*(.62+.16*sin(t*.7+fi*1.9)+.18*sin(px.x*.012-t*.9)); } } }
     c=mix(c,dc,smoothstep(uS.y-60.-170.*uG,uS.y+10.,px.y));
     if(uG>.001){ // around the whale you steer: its glow, bubbles and breath. The whale itself is the 3D body below
       vec2 w=px-uWP; float L=uWB.x;
@@ -165,7 +165,7 @@ blade([[232, 144, 12, 0], [204, 126, 19, 14], [168, 121, 23, 38], [130, 115, 20,
     function pose(t) { t = Math.max(0, Math.min(o.views.length - 1, t)); const i = Math.min(o.views.length - 2, Math.floor(t)), e = ez(t - i), a = solve(i), b = solve(i + 1); return mix(a, b, e); }
     function mix(a, b, e) { const far = Math.hypot(a.x - b.x, a.y - b.y) / IW, lz = Math.log(a.z) + (Math.log(b.z) - Math.log(a.z)) * e, dip = 1 - Math.min(.32, far * .55) * Math.sin(Math.PI * e), min = Math.max(W / IW, H / IH) * 1.012, z = Math.max(min, Math.exp(lz) * dip); let x = a.x + (b.x - a.x) * e, y = a.y + (b.y - a.y) * e; const mx = W / z / 2 + 10, my = H / z / 2 + 10; return { x: Math.max(mx, Math.min(IW - mx, x)), y: Math.max(my, Math.min(IH - my + (a.low * (1 - e) + b.low * e) * (.43 * H / z) + Math.max(0, a.y + H / a.z / 2 - IH) * (1 - e), y)), z, low: a.low * (1 - e) + b.low * e }; }
     // looking deeper on the first page: 0 is the surface, 1 is the bottom of the deep water
-    let dive = 0, diveTo = 0, flat = cam.y; const sink = () => { flat = cam.y; cam.y += dive * (IH + deep - H / cam.z / 2 - 12 - cam.y); };
+    let sumsOn = 0, dive = 0, diveTo = 0, flat = cam.y; const sink = () => { flat = cam.y; cam.y += dive * (IH + deep - H / cam.z / 2 - 12 - cam.y); };
     const toPic = (x, y) => [cam.x + (x * .5) * W / cam.z, cam.y + (y * .5) * H / cam.z];
     function draw(t, dt) {
       size(); if (!W) return;
@@ -177,10 +177,11 @@ blade([[232, 144, 12, 0], [204, 126, 19, 14], [168, 121, 23, 38], [130, 115, 20,
       else if (Math.abs(target - pos) > 1.4) { from = { ...cam, y: flat }; k = 0; dur = 2.6; }
       else { pos += (target - pos) * (1 - Math.exp(-dt * 5.5)); Object.assign(cam, pose(pos)); }
       if (!g.on) sink();
+      sumsOn += ((g.on || target === 0 ? 1 : 0) - sumsOn) * (still ? 1 : 1 - Math.exp(-dt * 3)); // equations only on the first page and in the swim
       const q = 1 - Math.exp(-dt * 4); m.sx += (m.x - m.sx) * q; m.sy += (m.y - m.sy) * q; m.h += (m.on - m.h) * q; R.t += dt; palOn += (palTo - palOn) * (1 - Math.exp(-dt * 2.6));
       if (o.onmove) o.onmove(cam, W, H, pos, t, g);
       if (!ready) return;
-      const [px, py] = toPic(m.sx, m.sy); gl.uniform2f(U('uV'), W, H); gl.uniform2f(U('uC'), cam.x, cam.y); gl.uniform1f(U('uZ'), cam.z); gl.uniform1f(U('uT'), t); gl.uniform2f(U('uP'), still || g.on ? 0 : m.sx * 26, still || g.on ? 0 : m.sy * 16); gl.uniform2f(U('uM'), px, py); gl.uniform1f(U('uHover'), still ? 0 : m.h); gl.uniform2f(U('uR'), R.x, R.y); gl.uniform1f(U('uRt'), R.t); gl.uniform1f(U('uPal'), palOn); gl.uniform1f(U('uG'), g.mix); gl.uniform2f(U('uWP'), g.x, g.y); gl.uniform3f(U('uBl'), blow.x, blow.y, blow.t); gl.uniform4fv(U('uBu[0]'), bub.flatMap((b) => [b.x, b.y, b.r, Math.max(0, b.a)])); gl.uniform3fv(U('uC0[0]'), pal.flat());
+      const [px, py] = toPic(m.sx, m.sy); gl.uniform2f(U('uV'), W, H); gl.uniform2f(U('uC'), cam.x, cam.y); gl.uniform1f(U('uZ'), cam.z); gl.uniform1f(U('uT'), t); gl.uniform2f(U('uP'), still || g.on ? 0 : m.sx * 26, still || g.on ? 0 : m.sy * 16); gl.uniform2f(U('uM'), px, py); gl.uniform1f(U('uHover'), still ? 0 : m.h); gl.uniform2f(U('uR'), R.x, R.y); gl.uniform1f(U('uRt'), R.t); gl.uniform1f(U('uPal'), palOn); gl.uniform1f(U('uSv'), sumsOn); gl.uniform1f(U('uG'), g.mix); gl.uniform2f(U('uWP'), g.x, g.y); gl.uniform3f(U('uBl'), blow.x, blow.y, blow.t); gl.uniform4fv(U('uBu[0]'), bub.flatMap((b) => [b.x, b.y, b.r, Math.max(0, b.a)])); gl.uniform3fv(U('uC0[0]'), pal.flat());
       gl.drawArrays(gl.TRIANGLES, 0, 3); whale(t); spray(t);
     }
     function loop(n) { if (dead) return; raf = requestAnimationFrame(loop); const raw = (n - last) / 1000; last = n; const dt = Math.max(0, Math.min(raw, .2)); clock += Math.min(dt, .05); slow = slow * .95 + (raw > .026 && raw < .5 ? .05 : 0); if (slow > .6 && ratio > .7) { ratio = Math.max(.65, ratio * .82); fit(); slow = 0; } draw(clock, dt); } // draw last: changing the size clears the canvas

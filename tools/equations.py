@@ -1,6 +1,6 @@
-"""Draws the equations of the deep water into ocean/images/a_sums.png, one per row.
+"""Draws the equations of the deep water into images/a_sums.png, one per row.
 
-Change a line below, run  python3 tools/equations.py , and keep the order: `sums` in ocean/index.html says where each row floats.
+Change a line below, run  python3 tools/equations.py , and keep the order: `sums` in index.html says where each row floats.
 """
 import pathlib
 from playwright.sync_api import sync_playwright
@@ -26,7 +26,7 @@ ROWS = [
 W, H = 900, 260
 HTML = f"""<style>body{{margin:0;background:#000;color:#fff}}div{{width:{W}px;height:{H}px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;overflow:hidden}}
 math{{font-size:58px}}p{{margin:0;font:500 27px "IBM Plex Mono",Menlo,monospace;letter-spacing:.05em;text-transform:uppercase;color:#e6e6e6}}</style>""" + "".join(f"<div><math display='block'>{m}</math><p>{name}</p></div>" for name, m in ROWS)
-out = pathlib.Path(__file__).parent.parent / "ocean/images/a_sums.png"
+out = pathlib.Path(__file__).parent.parent / "images/a_sums.png"
 with sync_playwright() as p:
     b = p.chromium.launch(channel="chrome")
     page = b.new_page(viewport={"width": W, "height": H * len(ROWS)})

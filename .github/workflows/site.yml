@@ -28,9 +28,9 @@ jobs:
       - name: Gather the website
         run: |
           mkdir _site
-          cp -R index.html .nojekyll ocean shared _site/
+          cp -R index.html style.css .nojekyll images fonts shared ocean _site/
           # a new number for each version, so visitors never see old styles with a new page
-          sed -i -E "s/\?v=[0-9]+/?v=${GITHUB_SHA::8}/g" _site/ocean/index.html
+          sed -i -E "s/\?v=[0-9]+/?v=${GITHUB_SHA::8}/g" _site/index.html
 
       - name: Install the test browser
         run: |

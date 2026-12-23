@@ -42,7 +42,7 @@
 .ocean .tall{border:1px solid rgba(241,234,214,.2);border-radius:5px;background:rgba(12,34,49,.88);box-shadow:0 18px 40px -18px rgba(0,0,0,.7)}.ocean .tall:hover{border-color:rgba(241,234,214,.6)}
 .ocean .deck a{color:var(--ink)}.ocean .tall em{color:#8fa6ab;font-family:var(--serif);font-size:46px}.ocean .tall b{font-family:var(--serif);font-size:22px;font-weight:400}.ocean .tall span,.ocean .count{color:var(--soft)}.ocean .tall small,.ocean .deck p{color:#d3dbd6}
 .ocean .slide::before{width:100%!important;background:rgba(7,22,34,.5)!important}
-.site:has(:is(#tools,#contact):not([hidden])) :is(.gauge,.steps,.radar){opacity:0;visibility:hidden}
+.site:has(:is(#tools,#contact,#diary):not([hidden])) :is(.gauge,.steps,.radar){opacity:0;visibility:hidden}
 @media(min-width:901px) and (max-height:860px){.tall{padding:16px 18px}.tall em{font-size:30px!important}.tall em::after{margin:9px 0 12px}.pic{aspect-ratio:1.25;margin-top:10px}.pic img{width:36%}.pic.n1 img{width:62%}.tall small{margin-top:10px}}
 @media(max-width:900px){.sec.slide{padding:84px 20px 24px!important}.ocean .slide::before{inset:0!important}.cards li{flex-basis:min(64vw,260px)}.top{gap:12px}.count b{display:block;font-size:30px}.count{white-space:normal;width:92px;flex:none;font-size:13px}.tall em{font-size:32px}.tall em::after{margin:10px 0 14px}.pic{margin-top:12px}.paint{flex-wrap:wrap;gap:8px}.paint .pals{flex-basis:100%;grid-template-columns:repeat(3,1fr);order:3}.paint .plain{margin-left:auto}}
 /* About me */
@@ -73,3 +73,10 @@
 /* The message form: a hidden field that only robots fill in */
 .trap{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}.said a{color:#f0b75f}.send button:disabled{opacity:.5}
 .site .send .btn.main{background:var(--ink);color:#11100e;border-color:var(--ink)}.site .send .btn.main:hover{background:#f0b75f;border-color:#f0b75f}
+/* Work: the KWS logo next to its line */
+.job{display:flex;gap:18px;align-items:flex-start}.job img{flex:none;width:64px;height:64px;border-radius:4px}
+/* The diary: one figure, a few words, a link */
+.cards.diary li{flex-basis:clamp(270px,25vw,440px)}.note1{display:flex;flex-direction:column;width:100%;padding:16px 16px 14px;border:1px solid rgba(241,234,214,.2);border-radius:5px;background:rgba(12,34,49,.88)}
+.note1 .shot{display:block;margin-bottom:14px}.note1 img{display:block;width:100%;height:auto;aspect-ratio:1;border-radius:3px;object-fit:cover}.note1 time{font-size:13px;color:#8fa6ab}.site .note1 h3{margin:4px 0 6px;font-family:var(--serif);font-size:24px;font-weight:400;line-height:1.15}.site .note1 p{font-size:15px;line-height:1.45}.site .note1 .more{display:flex;gap:18px;margin-top:auto;padding-top:10px}
+@media(min-width:901px){.cards.diary li{flex-basis:min(25vw,42vh)}}@media(max-width:900px){.cards.diary li{flex-basis:min(80vw,340px)}}
+.site .keys{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:22px 0 0;padding:0}.keys li{padding:7px 12px;border:1px solid rgba(143,220,220,.45);border-radius:3px;background:rgba(10,28,42,.7);font-size:14px;color:#a9e4e2}

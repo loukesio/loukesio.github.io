@@ -3,6 +3,9 @@
 !/.gitignore
 !/.nojekyll
 !/index.html
+!/style.css
+!/images/
+!/fonts/
 !/ocean/
 !/shared/
 !/.github/
