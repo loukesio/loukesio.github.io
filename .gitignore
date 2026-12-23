@@ -1,0 +1,8 @@
+# only the website itself is public
+/*
+!/.gitignore
+!/.nojekyll
+!/index.html
+!/ocean/
+!/shared/
+.DS_Store
