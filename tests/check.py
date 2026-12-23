@@ -14,7 +14,7 @@ OPEN = "document.querySelector('section:not([hidden])').id"
 
 def files():
     """Every picture, style and script that the page asks for must exist."""
-    names = set(re.findall(r'(?:src|href)="((?!https?:|#|mailto:|data:)[^"?]+)', PAGE)) | set(re.findall(r'"(images/[^"]+)"', PAGE))
+    names = set(re.findall(r'(?:src|href)="((?!https?:|#|mailto:|data:)[^"?]+)', PAGE)) | set(re.findall(r'"(images/[^"?]+)', PAGE))
     lost = [n for n in sorted(names) if not (ROOT / n).resolve().exists()]
     assert not lost, f"missing files: {lost}"
     print(f"files: {len(names)} found")
