@@ -5,4 +5,7 @@
 !/index.html
 !/ocean/
 !/shared/
+!/.github/
+!/tests/
+__pycache__/
 .DS_Store

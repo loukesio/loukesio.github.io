@@ -30,7 +30,7 @@ body{margin:0}
 .card{display:flex;flex-direction:column;gap:22px;width:min(560px,44%)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:46px;padding:0 20px;text-decoration:none!important;align-self:flex-start}
 .gauge{position:absolute;z-index:3;display:flex}
-.track{position:relative;width:1px}.track b,.track em{position:absolute;left:0}.marks{position:relative}.marks span{position:absolute;left:0;transform:translateY(-50%);white-space:nowrap}
+.track{position:relative;width:1px}.track b,.track em{position:absolute;left:0}.marks{position:relative}.marks button{appearance:none;background:none;border:0;color:inherit;font:inherit;letter-spacing:inherit;position:absolute;left:-40px;padding:10px 8px 10px 40px;transform:translateY(-50%);white-space:nowrap;cursor:pointer}.marks button:hover,.marks [aria-pressed=true]{text-decoration:underline;text-underline-offset:.35em}
 .menu{display:none;position:relative}.menu summary{list-style:none;cursor:pointer;min-height:44px;display:flex;align-items:center}.menu summary::-webkit-details-marker{display:none}
 .menu nav{position:absolute;z-index:3;right:0;top:48px;min-width:220px;padding:10px 20px;display:flex;flex-direction:column}
 .menu nav a{min-height:44px;display:flex;align-items:center;text-decoration:none}
@@ -79,7 +79,6 @@ body{margin:0}
 .ocean .edge::before{content:"";display:block;width:2.2em;height:1px;margin-bottom:.95em;background:currentColor;opacity:.6}
 .ocean .foot{left:0;right:0;bottom:22px;text-align:center;color:#a9b8b9}.ocean .foot::before{display:none}
 .ocean .gauge{right:3.4%;bottom:6.4%;height:28%;gap:22px;font-size:clamp(12px,.86vw,18px)}
-.ocean .steps{display:flex;flex-direction:column;justify-content:space-between}.ocean .steps button{width:44px;height:44px;margin:-10px 0;border:1px solid rgba(241,234,214,.55);border-radius:50%;background:rgba(10,25,38,.4)}.ocean .steps button:hover{background:var(--ink);color:#11100e}
 .ocean .track{background:rgba(241,234,214,.5)}.ocean .track b{width:9px;height:9px;margin:-4.5px;border-radius:50%;background:#aebcba}
 .ocean .track em{width:21px;height:21px;margin:-10.5px;border:1px solid var(--ink);border-radius:50%;background:radial-gradient(var(--ink) 34%,rgba(16,42,56,.85) 38%)}
 .ocean .marks{width:6.2em}

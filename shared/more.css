@@ -62,3 +62,14 @@
 .logos{display:flex;gap:12px;margin-top:auto}.site .logos a{display:grid;place-items:center;width:52px;height:52px;border-radius:13px;color:#fff;transition:transform .2s}.site .logos a:hover{transform:translateY(-4px) scale(1.06)}.logos svg{width:28px;height:28px}
 .site .logos .linkedin{background:#0a66c2}.site .logos .github{color:#14222b;background:#fff}.site .logos .bluesky{background:#1185fe}.site .logos .x{background:#000}.logos a:focus-visible,.orcid:focus-visible{outline:2px solid #edae49;outline-offset:3px}
 @media(max-width:900px){.hello{grid-template-columns:minmax(0,1fr);gap:14px}.who{display:grid;grid-template-columns:104px minmax(0,1fr);align-items:center;gap:14px 16px;padding:14px}.who img{aspect-ratio:1}.site .who h3{font-size:23px;margin-bottom:6px}.logos{grid-column:1/-1;justify-content:space-between}.site .logos a{width:64px}.ask{padding:18px 16px}}
+/* The first page on a phone: the headline stays on two lines */
+@media(max-width:900px){.ocean h1{font-size:min(13.2vw,112px)}}
+@media(max-width:380px){.ocean .bar{padding-left:14px;padding-right:14px}.ocean .bar .name{font-size:15px}.ocean .sound{padding:0 4px}.ocean .home .sub{font-size:14px}}
+/* While you look deeper, the headline steps aside */
+.home>*{transition:opacity .6s,visibility .6s}.site[data-deep]:not([data-deep="0"]) .home>*{opacity:0;visibility:hidden}
+/* Teaching: one word for each course, and the Nextflow comic */
+.words{list-style:none;margin:.6em 0 0;padding:0}.words a{display:flex;justify-content:space-between;align-items:center;padding:.32em 0;border-bottom:1px solid rgba(241,234,214,.3);font-family:var(--serif,inherit);font-size:clamp(30px,3vw,52px);line-height:1.15;color:inherit;text-decoration:none}.words a{transition:color .25s,padding .25s}.words a:hover,.words a:focus-visible{color:#f0b75f;padding-left:.2em}
+.comic{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:1em}.comic img{display:block;width:100%;height:auto;border-radius:6px;transition:transform .25s}.comic a:hover img{transform:translateY(-4px)}
+/* The message form: a hidden field that only robots fill in */
+.trap{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}.said a{color:#f0b75f}.send button:disabled{opacity:.5}
+.site .send .btn.main{background:var(--ink);color:#11100e;border-color:var(--ink)}.site .send .btn.main:hover{background:#f0b75f;border-color:#f0b75f}

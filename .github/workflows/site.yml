@@ -1,0 +1,61 @@
+# Every change on main is tested, and goes online only if the tests pass.
+# Pull requests are tested too, but never published.
+name: Test and publish
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Gather the website
+        run: |
+          mkdir _site
+          cp -R index.html .nojekyll ocean shared _site/
+          # a new number for each version, so visitors never see old styles with a new page
+          sed -i -E "s/\?v=[0-9]+/?v=${GITHUB_SHA::8}/g" _site/ocean/index.html
+
+      - name: Install the test browser
+        run: |
+          pip install playwright==1.58.0
+          playwright install --with-deps --only-shell chromium
+
+      - name: Test the website
+        run: python tests/check.py _site
+
+      - uses: actions/upload-pages-artifact@v5
+        if: github.event_name != 'pull_request'
+        with:
+          path: _site
+
+  publish:
+    needs: test
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - id: pages
+        uses: actions/deploy-pages@v5
