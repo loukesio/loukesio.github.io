@@ -68,7 +68,8 @@
 /* While you look deeper, the headline steps aside */
 .home>*{transition:opacity .6s,visibility .6s}.site[data-deep]:not([data-deep="0"]) .home>*{opacity:0;visibility:hidden}
 /* Teaching: one word for each course, and the Nextflow comic */
-.words{list-style:none;margin:.6em 0 0;padding:0}.words a{display:flex;justify-content:space-between;align-items:center;padding:.32em 0;border-bottom:1px solid rgba(241,234,214,.3);font-family:var(--serif,inherit);font-size:clamp(30px,3vw,52px);line-height:1.15;color:inherit;text-decoration:none}.words a{transition:color .25s,padding .25s}.words a:hover,.words a:focus-visible{color:#f0b75f;padding-left:.2em}
+.words{list-style:none;margin:.6em 0 0;padding:0}.words li{display:flex;justify-content:space-between;align-items:center;gap:16px;border-bottom:1px solid rgba(241,234,214,.3)}.words li>a{flex:1;padding:.32em 0;font-family:var(--serif);font-size:clamp(30px,3vw,52px);line-height:1.15;color:inherit;text-decoration:none;transition:color .25s,padding .25s}.words li>a:hover,.words li>a:focus-visible{color:#f0b75f;padding-left:.2em}
+.years{display:flex;gap:8px}.site .years a{padding:10px 12px;border:1px solid rgba(143,220,220,.45);border-radius:3px;background:rgba(10,28,42,.7);font-size:14px;line-height:1.4;color:#a9e4e2;text-decoration:none}.site .years a:hover,.site .years a:focus-visible{background:var(--ink);color:#14222b}
 .comic{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:1em}.comic img{display:block;width:100%;height:auto;border-radius:6px;transition:transform .25s}.comic a:hover img{transform:translateY(-4px)}
 /* The message form: a hidden field that only robots fill in */
 .trap{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}.said a{color:#f0b75f}.send button:disabled{opacity:.5}
