@@ -47,6 +47,27 @@ def visit(browser, url, width, height):
     page.evaluate("document.querySelector('.name').click()")
     page.evaluate("[...document.querySelectorAll('[data-swim]')].find(b => b.offsetParent).click()")
     page.wait_for_function("document.getElementById('site').dataset.play === '1'")
+
+    # left alone she rests, even if the hand trembles a little or a key was held when the window changed
+    resting = "document.getElementById('site').whale.rest > 1"
+    page.mouse.move(width * .8, height * .4)
+    page.mouse.move(width * .8, height * .6)
+    for i in range(12):
+        page.mouse.move(width * .8 + i % 2, height * .6)
+        page.wait_for_timeout(400)
+    page.wait_for_function(resting)
+    page.keyboard.down("ArrowRight")
+    page.wait_for_function("document.getElementById('site').whale.rest === 0")
+    page.evaluate("window.dispatchEvent(new Event('blur'))")
+    page.wait_for_function(resting)
+    page.keyboard.up("ArrowRight")
+
+    # steered to the side she slows down by herself and stays inside the painting
+    page.keyboard.down("ArrowRight")
+    page.wait_for_function("document.getElementById('site').whale.x > 1900")
+    page.wait_for_function("Math.abs(document.getElementById('site').whale.vx) < 150")
+    assert page.evaluate("document.getElementById('site').whale.x") < 2300
+    page.keyboard.up("ArrowRight")
     page.keyboard.press("Escape")
     page.wait_for_function("document.getElementById('site').dataset.play === '0'")
 
